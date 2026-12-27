@@ -335,7 +335,7 @@ HTML_PAGE = """<!DOCTYPE html>
 <!-- Compact Top Bar -->
 <div class="w3-bar w3-theme-d4 top-bar">
   <button onclick="w3_open()" class="w3-button w3-large w3-hover-dark-grey"><i class="fa fa-bars"></i></button>
-  <span class="brand-title">PHATBEAsT</span>
+  <span class="brand-title">My Pi Cli_Mate</span>
   <span id="phaseBadge" style="margin-left:auto;font-size:0.78rem;color:#0dcaf0;padding-right:6px;">Audio 1/3</span>
 </div>
 
