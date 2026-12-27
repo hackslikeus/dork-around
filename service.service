@@ -1,0 +1,16 @@
+[Unit]
+Description=MPD Web Player & Weather forecaster
+After=network.target mpd.service
+Requires=mpd.service
+
+[Service]
+Type=simple
+User=pi
+Environment=TERM=xterm
+WorkingDirectory=/home/pi/[MY_PROJECT_NAME]
+ExecStart=/home/pi/[MY_VENV]/bin/python3 /home/pi/[MY_PROJECT_NAME]/flask_super_carousel_v2.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
