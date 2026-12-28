@@ -1,3 +1,3 @@
 # dork-around
-A python generated web carousel consisting of 12 cards, paired in groups of 2:  Three pairs for audio and three pairs for the weather forecast.  Built for a 7 inch display but should be responsive and viable on desktops as well. <br> 
+A python generated web carousel consisting of 12 cards, paired in groups of 2:  Three pairs for audio and three pairs for the weather forecast.  Designed and built for a 7 inch display exclusively for kiosk mode but should be responsive and viable on desktops as well. <br> 
 **Pre-Requisites:** Install MPD, MPC, Alsa, cava and the python libraries for working in a virtual environment. A web server such as nginx is optional, but not required. (see notes in sample configs). Install SQLAlchemy, Flask, Tornado and Requests via pip once your venv is established. <br>  It helps to ensure your display is working properly before attempting installation, otherwise you may need the other type of flask.
