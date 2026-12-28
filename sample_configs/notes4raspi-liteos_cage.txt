@@ -2,7 +2,7 @@ AI assited Notes for setting up kiosk mode on raspberry pi os-lite using chromiu
 Option A: cage (Best for Single-App Lockdown)
 
 cage is a dedicated Wayland kiosk compositor built specifically to run a single full-screen application with zero window decorations, desktop panels, or escape menus.
-1. Install cage and Chromium:bash
+1. Install cage and Chromium:
 sudo apt update
 sudo apt install --no-install-recommends cage chromium -y
 
@@ -19,7 +19,6 @@ fi
 	• Press Ctrl + X to exit back to the terminal.
 
 Quick Cleanup Check 
-
 Because installing and uninstalling lightdm or nginx can sometimes leave your boot target or leftover dependencies slightly out of sync, run these two commands before rebooting to make sure Console Autologin (tty1) is cleanly set for cage:
 
 sudo apt autoremove -y
