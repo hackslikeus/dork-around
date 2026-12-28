@@ -8,13 +8,14 @@ sudo apt install --no-install-recommends cage chromium -y
 
 2. Enable Console Auto-Login:
 Run sudo raspi-config, go to System Options > Boot / Auto Login, and select Console Autologin (make sure SSH is also enabled under Interface Options so you can still access the Pi remotely).
+
 3. Auto-start Chromium in cage on Boot:
-Add the following to the bottom of ~/.profile (replace 8000 with your exact 800* port):bash
+Add the following to the bottom of ~/.profile (replace 8000 with your exact 800* port):
 if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" = "1" ]; then
   exec cage -s -- chromium --kiosk --noerrdialogs --disable-infobars --no-first-run --disable-pinch --overscroll-history-navigation=0 --disable-session-crashed-bubble http://localhost:8000
 fi
 
-3. Save and exit nano:
+4. Save and exit nano:
 	• Press Ctrl + O, then press Enter to save.
 	• Press Ctrl + X to exit back to the terminal.
 
