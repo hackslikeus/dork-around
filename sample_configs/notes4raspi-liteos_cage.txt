@@ -1,0 +1,27 @@
+AI assited Notes for setting up kiosk mode on raspberry pi os-lite using chromium and without installing webserver for single use, single page app: 
+Option A: cage (Best for Single-App Lockdown)
+
+cage is a dedicated Wayland kiosk compositor built specifically to run a single full-screen application with zero window decorations, desktop panels, or escape menus.
+1. Install cage and Chromium:bash
+sudo apt update
+sudo apt install --no-install-recommends cage chromium -y
+
+2. Enable Console Auto-Login:
+Run sudo raspi-config, go to System Options > Boot / Auto Login, and select Console Autologin (make sure SSH is also enabled under Interface Options so you can still access the Pi remotely).
+3. Auto-start Chromium in cage on Boot:
+Add the following to the bottom of ~/.profile (replace 8000 with your exact 800* port):bash
+if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" = "1" ]; then
+  exec cage -s -- chromium --kiosk --noerrdialogs --disable-infobars --no-first-run --disable-pinch --overscroll-history-navigation=0 --disable-session-crashed-bubble http://localhost:8000
+fi
+
+3. Save and exit nano:
+	• Press Ctrl + O, then press Enter to save.
+	• Press Ctrl + X to exit back to the terminal.
+
+Quick Cleanup Check 
+
+Because installing and uninstalling lightdm or nginx can sometimes leave your boot target or leftover dependencies slightly out of sync, run these two commands before rebooting to make sure Console Autologin (tty1) is cleanly set for cage:
+
+sudo apt autoremove -y
+sudo raspi-config nonint do_boot_behaviour B2
+Save and exit nano.  reboot
